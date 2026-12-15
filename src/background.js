@@ -561,21 +561,14 @@ function getTrackingStatus() {
 }
 
 // =============================================================================
-// Blocklist Change Listeners
+// Popup Messages
 // =============================================================================
 
 /**
  * Listen for messages from the popup:
- *   - BLOCKLIST_UPDATE  → re-scan all tabs for blocked domains.
  *   - GET_TRACKING_STATUS → respond with the current tracking status.
  */
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (message.type === 'BLOCKLIST_UPDATE') {
-    blockActiveTabs();
-    sendResponse({ status: 'ok' });
-    return false;
-  }
-
   if (message.type === 'GET_TRACKING_STATUS') {
     // Snapshot elapsed time into the buffer and reset trackingStartedAt to now.
     // This gives the popup a clean zero-point to tick from, and ensures the
@@ -598,6 +591,10 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
   return false;
 });
+
+// =============================================================================
+// Blocklist Change Listeners
+// =============================================================================
 
 /**
  * Watch for storage changes to blocklist (local) or settings (sync).

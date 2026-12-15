@@ -68,8 +68,6 @@ export default function Blocklist() {
     setSettings((prev) => ({ ...prev, blockingEnabled: newValue }));
     try {
       await StorageAdapter.updateSettings({ blockingEnabled: newValue });
-      // Broadcast to content scripts
-      broadcastBlocklistUpdate();
     } catch (err) {
       // Revert on failure
       setSettings((prev) => ({ ...prev, blockingEnabled: !newValue }));
@@ -95,7 +93,6 @@ export default function Blocklist() {
     try {
       await StorageAdapter.addToBlocklist(domain);
       setNewDomain("");
-      broadcastBlocklistUpdate();
     } catch (err) {
       console.error("[Focus] Failed to add domain:", err);
       setAddError("Failed to add domain.");
@@ -108,7 +105,6 @@ export default function Blocklist() {
     setTimeout(async () => {
       try {
         await StorageAdapter.removeFromBlocklist(domain);
-        broadcastBlocklistUpdate();
       } catch (err) {
         console.error("[Focus] Failed to remove domain:", err);
       } finally {
@@ -353,19 +349,4 @@ function normalizeDomain(input) {
   if (!domain.includes(".") || domain.length < 3) return null;
 
   return domain;
-}
-
-/**
- * Broadcast a BLOCKLIST_UPDATE message to the background service worker.
- * This is a best-effort supplementary notification — the content script
- * also listens to chrome.storage.onChanged directly, so blocking works
- * even if this message fails to deliver.
- */
-async function broadcastBlocklistUpdate() {
-  try {
-    await chrome.runtime.sendMessage({ type: "BLOCKLIST_UPDATE" });
-  } catch {
-    // Background SW may be asleep — this is fine.
-    // Content scripts will pick up the change via chrome.storage.onChanged.
-  }
 }
