@@ -455,9 +455,10 @@ function isDomainBlocked(domain, blocklist) {
 }
 
 /**
- * Intercept ALL navigations before the page loads.
+ * Check every navigation as it starts.
  * If the domain is in the blocklist and blocking is enabled,
- * redirect the tab to blocked.html — the blocked page never even loads.
+ * redirect the tab to blocked.html. onBeforeNavigate cannot cancel the
+ * navigation, so the blocked site can show briefly before the redirect.
  */
 chrome.webNavigation.onBeforeNavigate.addListener(async (details) => {
   // Only handle top-level navigations (not iframes)
