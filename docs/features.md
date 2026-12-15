@@ -9,6 +9,7 @@ Markdown file explaining how key features works, what it does, how it does it, w
 |---|---|
 | 15/12/2026 | Initial documentation: Website Blocker |
 | 15/12/2026 | Website Blocker: page check no longer watches in-page URL changes |
+| 15/12/2026 | Website Blocker: tabs return to the exact original URL, including URLs that contain `%` |
 
 ## Contents
 
@@ -81,8 +82,6 @@ All of this data stays in your browser. Nothing is sent to a server.
 ### Limits and known issues
 
 - A blocked site can show for a moment before the blocked page appears.
-- If the original URL contains `%`, the tab may not return to the exact same
-  URL.
 - You cannot block `localhost` or another hostname that has no dot in it.
 - The blocked page has no "let me through" button. To get past it, switch
   blocking off in the popup.
