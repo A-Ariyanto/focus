@@ -455,9 +455,10 @@ function isDomainBlocked(domain, blocklist) {
 }
 
 /**
- * Intercept ALL navigations before the page loads.
+ * Check every navigation as it starts.
  * If the domain is in the blocklist and blocking is enabled,
- * redirect the tab to blocked.html — the blocked page never even loads.
+ * redirect the tab to blocked.html. onBeforeNavigate cannot cancel the
+ * navigation, so the blocked site can show briefly before the redirect.
  */
 chrome.webNavigation.onBeforeNavigate.addListener(async (details) => {
   // Only handle top-level navigations (not iframes)
@@ -515,11 +516,11 @@ async function blockActiveTabs() {
           const originalUrl = params.get('url');
           if (!originalUrl) continue;
 
-          const decoded = decodeURIComponent(originalUrl);
-          const hostname = new URL(decoded).hostname.replace(/^www\./, '').toLowerCase();
+          // searchParams.get() already decodes the value — do not decode it again
+          const hostname = new URL(originalUrl).hostname.replace(/^www\./, '').toLowerCase();
 
           if (!settings.blockingEnabled || !isDomainBlocked(hostname, blocklist)) {
-            chrome.tabs.update(tab.id, { url: decoded });
+            chrome.tabs.update(tab.id, { url: originalUrl });
           }
         } catch {
           // Invalid URL in params — ignore
@@ -561,21 +562,14 @@ function getTrackingStatus() {
 }
 
 // =============================================================================
-// Blocklist Change Listeners
+// Popup Messages
 // =============================================================================
 
 /**
  * Listen for messages from the popup:
- *   - BLOCKLIST_UPDATE  → re-scan all tabs for blocked domains.
  *   - GET_TRACKING_STATUS → respond with the current tracking status.
  */
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (message.type === 'BLOCKLIST_UPDATE') {
-    blockActiveTabs();
-    sendResponse({ status: 'ok' });
-    return false;
-  }
-
   if (message.type === 'GET_TRACKING_STATUS') {
     // Snapshot elapsed time into the buffer and reset trackingStartedAt to now.
     // This gives the popup a clean zero-point to tick from, and ensures the
@@ -598,6 +592,10 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
   return false;
 });
+
+// =============================================================================
+// Blocklist Change Listeners
+// =============================================================================
 
 /**
  * Watch for storage changes to blocklist (local) or settings (sync).

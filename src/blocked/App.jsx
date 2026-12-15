@@ -33,7 +33,7 @@ function getBlockedDomainText() {
   }
 
   try {
-    return new URL(decodeURIComponent(blockedUrl)).hostname.replace(/^www\./, '');
+    return new URL(blockedUrl).hostname.replace(/^www\./, '');
   } catch {
     return null;
   }

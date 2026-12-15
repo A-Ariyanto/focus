@@ -1,14 +1,15 @@
 /**
  * Focus — Content Script: Lightweight Enforcer
  *
- * Fallback blocker for edge cases not caught by the background SW's
- * webNavigation.onBeforeNavigate handler (e.g., SPA URL changes).
- *
+ * Fallback for the background SW's webNavigation.onBeforeNavigate handler.
  * The primary blocking happens in the background service worker.
- * This content script handles:
- *   1. SPA navigation detection (MutationObserver + History API)
- *   2. Fallback check on injection (belt-and-suspenders)
- *   3. Storage change listener for real-time updates
+ *
+ * This content script:
+ *   1. Checks the page once on injection
+ *   2. Checks again when the blocklist or settings change
+ *
+ * Blocking is by domain, and in-page navigation (pushState, replaceState,
+ * popstate) cannot change the domain, so it does not need to be watched.
  */
 
 (function () {
@@ -70,66 +71,6 @@
   }
 
   // ===========================================================================
-  // SPA Navigation Detection
-  // ===========================================================================
-
-  function setupSPADetection() {
-    let currentHref = window.location.href;
-
-    // MutationObserver — catches DOM-driven SPA navigation
-    const observer = new MutationObserver(() => {
-      if (window.location.href !== currentHref) {
-        currentHref = window.location.href;
-        checkAndRedirect();
-      }
-    });
-
-    function startObserving() {
-      if (document.body) {
-        observer.observe(document.body, { childList: true, subtree: true });
-      } else {
-        const bodyWait = new MutationObserver(() => {
-          if (document.body) {
-            bodyWait.disconnect();
-            observer.observe(document.body, { childList: true, subtree: true });
-          }
-        });
-        bodyWait.observe(document.documentElement, { childList: true });
-      }
-    }
-
-    startObserving();
-
-    // History API interception — catches pushState/replaceState
-    const origPush = history.pushState;
-    const origReplace = history.replaceState;
-
-    history.pushState = function (...args) {
-      origPush.apply(this, args);
-      if (window.location.href !== currentHref) {
-        currentHref = window.location.href;
-        checkAndRedirect();
-      }
-    };
-
-    history.replaceState = function (...args) {
-      origReplace.apply(this, args);
-      if (window.location.href !== currentHref) {
-        currentHref = window.location.href;
-        checkAndRedirect();
-      }
-    };
-
-    // Popstate — catches back/forward navigation
-    window.addEventListener('popstate', () => {
-      if (window.location.href !== currentHref) {
-        currentHref = window.location.href;
-        checkAndRedirect();
-      }
-    });
-  }
-
-  // ===========================================================================
   // Storage Change Listener
   // ===========================================================================
 
@@ -146,11 +87,4 @@
 
   // Immediate check on injection
   checkAndRedirect();
-
-  // Set up SPA detection once DOM is ready
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', setupSPADetection);
-  } else {
-    setupSPADetection();
-  }
 })();
