@@ -8,6 +8,7 @@ Markdown file explaining how key features works, what it does, how it does it, w
 | Date | Change |
 |---|---|
 | 15/12/2026 | Initial documentation: Website Blocker |
+| 15/12/2026 | Website Blocker: page check no longer watches in-page URL changes |
 
 ## Contents
 
@@ -83,9 +84,6 @@ All of this data stays in your browser. Nothing is sent to a server.
   (FE-23).
 - If the original URL contains `%`, the tab may not return to the exact same
   URL (FE-25).
-- `enforcer.js` also watches for in-page URL changes. This is not needed for
-  blocking by domain, and it will be removed
-  (FE-22).
 - You cannot block `localhost` or another hostname that has no dot in it.
 - The blocked page has no "let me through" button. To get past it, switch
   blocking off in the popup.
