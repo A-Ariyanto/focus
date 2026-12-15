@@ -515,11 +515,11 @@ async function blockActiveTabs() {
           const originalUrl = params.get('url');
           if (!originalUrl) continue;
 
-          const decoded = decodeURIComponent(originalUrl);
-          const hostname = new URL(decoded).hostname.replace(/^www\./, '').toLowerCase();
+          // searchParams.get() already decodes the value — do not decode it again
+          const hostname = new URL(originalUrl).hostname.replace(/^www\./, '').toLowerCase();
 
           if (!settings.blockingEnabled || !isDomainBlocked(hostname, blocklist)) {
-            chrome.tabs.update(tab.id, { url: decoded });
+            chrome.tabs.update(tab.id, { url: originalUrl });
           }
         } catch {
           // Invalid URL in params — ignore
