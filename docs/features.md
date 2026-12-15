@@ -80,10 +80,9 @@ All of this data stays in your browser. Nothing is sent to a server.
 
 ### Limits and known issues
 
-- A blocked site can show for a moment before the blocked page appears
-  (FE-23).
+- A blocked site can show for a moment before the blocked page appears.
 - If the original URL contains `%`, the tab may not return to the exact same
-  URL (FE-25).
+  URL.
 - You cannot block `localhost` or another hostname that has no dot in it.
 - The blocked page has no "let me through" button. To get past it, switch
   blocking off in the popup.
