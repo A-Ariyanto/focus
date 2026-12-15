@@ -32,21 +32,23 @@ Usage history is local and potentially larger, so it belongs in local storage. S
 Consequences:
 The UI can treat storage as a single source of truth through StorageAdapter, but data shape and quota limits must be respected.
 
-## ADR 003: Block sites before navigation completes
+## ADR 003: Block sites as navigation starts
 
-Status: Accepted
+Status: Accepted (updated: the content script no longer watches in-page URL changes)
 
 Context:
-The extension must stop distracting sites quickly, including direct navigations and SPA-style route changes.
+The extension must stop distracting sites quickly, both when a user opens a page and when a site is added to the blocklist while its tabs are open. Blocking is by domain.
 
 Decision:
-Use chrome.webNavigation.onBeforeNavigate in the background service worker as the primary blocker, with a content script fallback for SPA navigation changes.
+Use chrome.webNavigation.onBeforeNavigate in the background script as the primary blocker. Use a content script that checks each page once at document_start as a fallback. When the blocklist or settings change, the background script checks all open tabs again.
 
 Rationale:
-Blocking before the page loads prevents content flashes and reduces wasted work. The content script fallback covers client-side route changes that happen after the initial load.
+Redirecting as navigation starts keeps the time a blocked site is visible short. The content script catches pages that the first check did not stop in time. In-page URL changes do not need to be watched, because they cannot change the domain.
+
+declarativeNetRequest would redirect before any request is sent, but it needs another permission and a second copy of the blocklist in its rules. Its redirects also stop working if the user turns off host access.
 
 Consequences:
-The blocking flow is fast and reliable, but redirect logic needs to avoid loops and ignore the extension's own blocked page.
+onBeforeNavigate cannot cancel a navigation, so a blocked site can show briefly before the redirect. Redirect logic needs to avoid loops and ignore the extension's own blocked page.
 
 ## ADR 004: Keep the blocked page minimal and self-contained
 
