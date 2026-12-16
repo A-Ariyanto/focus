@@ -31,7 +31,7 @@ The popup is split into three primary views:
 - Blocklist: manages the blocked domains list and the global blocking toggle.
 - YouTube Focus: provides granular toggles for hiding individual YouTube distraction surfaces (feed, sidebar, comments, Shorts, endscreen, merch, sub bar, trending, notification bell, live chat, autoplay).
 
-The blocked page is separate from the popup because it serves a different task: it interrupts distraction and reassures the user without asking for setup or navigation.
+The blocked page is separate from the popup because it serves a different task: it interrupts distraction without asking for setup or navigation.
 
 ## 4. Visual Direction
 
@@ -45,7 +45,7 @@ The visual language uses:
 
 A theme toggle lets users switch between dark and light modes. The preference is persisted in `chrome.storage.sync` so it follows the user across devices.
 
-The blocked page uses the same visual direction, but it is intentionally simpler. Its job is to be readable in one glance and get out of the way.
+The blocked page does not use this visual direction. It is solid red with a warning sign, a short message and a picture, in both themes. Its job is to stop the user and be readable in one glance.
 
 ## 5. Interaction Design
 
