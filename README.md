@@ -9,7 +9,7 @@ A Firefox and Chrome extension that helps you stay focused by tracking time spen
 - **Website blocker** — maintain a blocklist of distracting sites with subdomain matching. [How it works →](docs/features.md#website-blocker)
 - **YouTube Focus Mode** — selectively hide feed, sidebar, comments, Shorts, endscreen, trending, merch, and more — each toggle independent
 - **Dark / light mode** — theme toggle with preference persistence
-- **Calm blocked page** — a minimal, CSP-compliant interstitial when you visit a blocked site
+- **Blunt blocked page** — a red, CSP-compliant warning page when you visit a blocked site
 
 ## Documentation
 

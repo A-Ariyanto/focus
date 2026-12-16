@@ -5,15 +5,12 @@
 
 /*
  * Width lives on body, not html: Firefox sizes the popup from the body's
- * content. scrollbar-gutter reserves the scrollbar's space beside the content
- * so Firefox's (non-overlay) scrollbar doesn't clip the right edge.
+ * content. html only scrolls if the window is shorter than .popup-scroll,
+ * e.g. when the browser is zoomed in.
  */
 html {
   overflow-x: hidden;
   overflow-y: auto;
-  scrollbar-gutter: stable;
-  scrollbar-width: thin; /* Firefox */
-  scrollbar-color: rgb(100 116 139 / 0.35) transparent; /* Firefox */
   background-color: #f8fafc; /* matches bg-slate-50 */
 }
 
@@ -29,34 +26,57 @@ body {
 
 html.dark {
   background-color: #121824; /* matches dark:bg-[#121824] */
-  scrollbar-color: rgb(148 163 184 / 0.3) transparent; /* Firefox */
 }
 
-/* inner scroll areas (e.g. the sites list) share the page scrollbar style */
+/*
+ * The popup scrolls here, not on html, so the background glow shows behind
+ * the scrollbar instead of stopping at a plain strip. 600px is the tallest
+ * popup the browsers allow.
+ */
+.popup-scroll {
+  min-height: 480px;
+  max-height: 600px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+/* inner scroll areas (e.g. the sites list) share the popup scrollbar style */
 .scroll-list {
   overflow-y: auto;
-  scrollbar-width: thin; /* Firefox */
-  scrollbar-color: rgb(100 116 139 / 0.35) transparent; /* Firefox */
-}
-html.dark .scroll-list {
-  scrollbar-color: rgb(148 163 184 / 0.3) transparent; /* Firefox */
 }
 
-/* slim scrollbar; overlays rather than reserving a column */
-html::-webkit-scrollbar,
-.scroll-list::-webkit-scrollbar {
+:root {
+  --scrollbar-thumb: rgb(100 116 139 / 0.35);
+}
+html.dark {
+  --scrollbar-thumb: rgb(148 163 184 / 0.3);
+}
+
+/* Chrome: slim bar with no track or arrows. Setting scrollbar-width or
+   scrollbar-color here would make Chrome ignore these rules. */
+::-webkit-scrollbar {
   width: 8px;
 }
-html::-webkit-scrollbar-track,
-.scroll-list::-webkit-scrollbar-track {
+::-webkit-scrollbar-track {
   background: transparent;
 }
-html::-webkit-scrollbar-thumb,
-.scroll-list::-webkit-scrollbar-thumb {
-  background-color: rgb(100 116 139 / 0.35);
+::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
   border-radius: 9999px;
 }
-html.dark::-webkit-scrollbar-thumb,
-html.dark .scroll-list::-webkit-scrollbar-thumb {
-  background-color: rgb(148 163 184 / 0.3);
+
+/* Firefox */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
+}
+
+/* Chrome's bar takes 8px, so use 12px of padding to match the 20px on the left */
+@supports selector(::-webkit-scrollbar) {
+  .popup-scroll > * {
+    padding-right: 12px;
+  }
 }

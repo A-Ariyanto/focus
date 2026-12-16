@@ -48,7 +48,8 @@ off, tabs showing the blocked page return to the page you were trying to visit.
      now allowed.
 
    *(`src/background.js`, `blockActiveTabs()`)*
-5. **The blocked page** shows the blocked domain and a random quote.
+5. **The blocked page** is red, with a warning sign above "You are blocked",
+   then a picture of a cat and the caption "Lock in twin!".
    *(`src/blocked/App.jsx`)*
 
 ```mermaid
