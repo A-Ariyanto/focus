@@ -71,10 +71,10 @@ The page is predictable and secure, but any future visual enhancements need to r
 Status: Accepted (updated from v1 class-scoping approach)
 
 Context:
-The extension needs a YouTube Focus Mode that removes individual distraction surfaces (feed, sidebar, comments, Shorts, endscreen, etc.) with granular user control. The initial v1 implementation used a single monolithic CSS file scoped to context classes on the `<html>` element, which treated all features as a single on/off switch.
+The extension needs a YouTube Focus Mode that removes individual distraction surfaces (feed, sidebar, comments, Shorts, etc.) with granular user control. The initial v1 implementation used a single monolithic CSS file scoped to context classes on the `<html>` element, which treated all features as a single on/off switch.
 
 Decision:
-Replace the monolithic CSS + class-scoping approach with individual CSS files per feature (e.g. `hide-feed.css`, `hide-sidebar.css`), dynamically injected or removed via `<link>` tags by the content script (`youtube-focus.js`). The content script adopts the `addCSS(file)` / `removeCSS(file)` pattern from the proven DF Tube extension. A `prehide-feed.css` file is still injected via the manifest at `document_start` to prevent feed flash. Settings are stored in `chrome.storage.sync` under `settings.youtubeFocus` as a granular object with 11 individual boolean flags and a master `active` switch.
+Replace the monolithic CSS + class-scoping approach with individual CSS files per feature (e.g. `hide-feed.css`, `hide-sidebar.css`), dynamically injected or removed via `<link>` tags by the content script (`youtube-focus.js`). The content script adopts the `addCSS(file)` / `removeCSS(file)` pattern from the proven DF Tube extension. A `prehide-feed.css` file is still injected via the manifest at `document_start` to prevent feed flash. Settings are stored in `chrome.storage.sync` under `settings.youtubeFocus` as a granular object with one boolean flag per feature and a master `active` switch.
 
 Rationale:
 Individual CSS files make it easy to add, update, or remove specific features without touching unrelated rules. Dynamic `<link>` injection is instant and reversible on SPA navigations. The granular settings model matches what users actually want — they may want to hide comments but keep the sidebar. The v1 class-scoping approach forced a single all-or-nothing trade-off.

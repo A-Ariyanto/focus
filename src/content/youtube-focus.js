@@ -143,14 +143,11 @@
     // Watch page / global features (apply regardless of context)
     toggleCSS('hide-sidebar.css', opts.hideSidebar);
     toggleCSS('hide-comments.css', opts.hideComments);
-    toggleCSS('hide-endscreen.css', opts.hideEndscreen);
-    toggleCSS('hide-merch.css', opts.hideMerch);
     toggleCSS('hide-live-chat.css', opts.hideLiveChat);
 
     // Global surfaces
     toggleCSS('hide-shorts.css', opts.hideShorts);
     toggleCSS('hide-subbar.css', opts.hideSubBar);
-    toggleCSS('hide-trending.css', opts.hideTrending);
     toggleCSS('hide-notification-bell.css', opts.hideNotificationBell);
 
     // Layout correction — expand video when sidebar is hidden
@@ -159,11 +156,6 @@
     // Notification bell: also strip count from title
     if (opts.hideNotificationBell) {
       document.title = document.title.replace(/ *\([0-9]+\)/, '');
-    }
-
-    // Autoplay disable (clicks the toggle button after a brief delay)
-    if (opts.disableAutoplay) {
-      scheduleDisableAutoplay();
     }
   }
 
@@ -176,38 +168,13 @@
       'hide-feed.css',
       'hide-sidebar.css',
       'hide-comments.css',
-      'hide-endscreen.css',
-      'hide-merch.css',
       'hide-live-chat.css',
       'hide-shorts.css',
       'hide-subbar.css',
-      'hide-trending.css',
       'hide-notification-bell.css',
       'expand-content.css',
     ];
     files.forEach(removeCSS);
-  }
-
-  // ===========================================================================
-  // Autoplay Disable
-  // ===========================================================================
-
-  let autoplayTimer = null;
-
-  /**
-   * Click the autoplay toggle if it is currently enabled.
-   * Attempts after a short delay to ensure the player has mounted.
-   */
-  function scheduleDisableAutoplay() {
-    clearTimeout(autoplayTimer);
-    autoplayTimer = setTimeout(() => {
-      const toggle =
-        document.getElementById('toggle') ||
-        document.getElementById('improved-toggle');
-      if (toggle && toggle.getAttribute('active') !== null) {
-        toggle.click();
-      }
-    }, 3000);
   }
 
   // ===========================================================================
@@ -307,14 +274,10 @@
         hideFeed: true,
         hideSidebar: true,
         hideComments: true,
-        hideEndscreen: true,
         hideShorts: true,
-        hideMerch: true,
         hideSubBar: false,
-        hideTrending: false,
         hideNotificationBell: false,
         hideLiveChat: false,
-        disableAutoplay: false,
       };
 
       // Handle legacy youtubeCleanMode migration
@@ -331,14 +294,10 @@
         hideFeed: false,
         hideSidebar: false,
         hideComments: false,
-        hideEndscreen: false,
         hideShorts: false,
-        hideMerch: false,
         hideSubBar: false,
-        hideTrending: false,
         hideNotificationBell: false,
         hideLiveChat: false,
-        disableAutoplay: false,
       };
     }
     applyOptions();
@@ -355,14 +314,10 @@
         hideFeed: true,
         hideSidebar: true,
         hideComments: true,
-        hideEndscreen: true,
         hideShorts: true,
-        hideMerch: true,
         hideSubBar: false,
-        hideTrending: false,
         hideNotificationBell: false,
         hideLiveChat: false,
-        disableAutoplay: false,
       };
       ytOptions = { ...defaultYtFocus, ...(newSettings.youtubeFocus || {}) };
       applyOptions();

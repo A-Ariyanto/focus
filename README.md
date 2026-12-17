@@ -7,7 +7,7 @@ A Firefox and Chrome extension that helps you stay focused by tracking time spen
 - **Website usage tracking** — see how much time you spend on each site, broken down by day
 - **Usage history** — the last 30 days are kept locally and can be exported as JSON log files
 - **Website blocker** — maintain a blocklist of distracting sites with subdomain matching. [How it works →](docs/features.md#website-blocker)
-- **YouTube Focus Mode** — selectively hide feed, sidebar, comments, Shorts, endscreen, trending, merch, and more — each toggle independent
+- **YouTube Focus Mode** — selectively hide the feed, sidebar, comments, Shorts, live chat, navigation menu and notification bell — each toggle independent
 - **Dark / light mode** — theme toggle with preference persistence
 - **Blunt blocked page** — a red, CSP-compliant warning page when you visit a blocked site
 
