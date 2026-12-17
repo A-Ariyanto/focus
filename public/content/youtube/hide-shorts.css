@@ -1,23 +1,27 @@
 /**
  * Focus — Hide YouTube Shorts
  *
- * Hides Shorts from all surfaces: sidebar navigation, mini-guide,
- * shelves in search results, channel pages, and homepage.
+ * Hides Shorts from all surfaces: navigation menu, side rail, homepage,
+ * search results, and channel pages.
+ *
+ * The full menu entry and the channel tab carry no link, only their title,
+ * so those two rules miss languages where YouTube translates "Shorts".
  */
 
-/* Sidebar and mini-guide navigation entries */
-ytd-guide-entry-renderer[entry-id="FEshorts"],
-ytd-mini-guide-entry-renderer[aria-label="Shorts"] {
+/* Full navigation menu and side rail entries */
+ytd-guide-entry-renderer:has(a[title="Shorts"]),
+ytd-mini-guide-entry-renderer:has(a[title="Shorts"], a[href^="/shorts"]) {
   display: none !important;
 }
 
-/* Shorts shelves in feeds and search results */
+/* Shorts shelves on the homepage and in search results */
 ytd-reel-shelf-renderer,
-ytd-rich-shelf-renderer[is-shorts] {
+ytd-rich-shelf-renderer[is-shorts],
+grid-shelf-view-model:has(a[href^="/shorts/"]) {
   display: none !important;
 }
 
 /* Shorts tab on channel pages */
-ytd-browse tp-yt-paper-tab:has([title="Shorts"]) {
+yt-tab-shape[tab-title="Shorts"] {
   display: none !important;
 }
