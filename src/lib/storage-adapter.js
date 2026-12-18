@@ -30,22 +30,14 @@ const DEFAULT_YOUTUBE_FOCUS = {
   hideSidebar: true,
   /** Hide the comments section */
   hideComments: true,
-  /** Hide endscreen overlay cards at end of video */
-  hideEndscreen: true,
   /** Hide Shorts from all surfaces (sidebar nav, shelves) */
   hideShorts: true,
-  /** Hide the merch shelf below videos */
-  hideMerch: true,
   /** Hide the left navigation guide / mini-guide */
   hideSubBar: false,
-  /** Hide the Trending/Explore navigation entry */
-  hideTrending: false,
   /** Hide the notification bell */
   hideNotificationBell: false,
   /** Hide the live chat panel on streams */
   hideLiveChat: false,
-  /** Disable autoplay by clicking the toggle after 5 seconds */
-  disableAutoplay: false,
 };
 
 const DEFAULT_SETTINGS = {

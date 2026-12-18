@@ -29,7 +29,7 @@ The popup is split into three primary views:
 
 - Dashboard: shows today's screen time and the top sites by usage.
 - Blocklist: manages the blocked domains list and the global blocking toggle.
-- YouTube Focus: provides granular toggles for hiding individual YouTube distraction surfaces (feed, sidebar, comments, Shorts, endscreen, merch, sub bar, trending, notification bell, live chat, autoplay).
+- YouTube Focus: provides granular toggles for hiding individual YouTube distraction surfaces (feed, sidebar, comments, Shorts, live chat, navigation menu, notification bell).
 
 The blocked page is separate from the popup because it serves a different task: it interrupts distraction without asking for setup or navigation.
 

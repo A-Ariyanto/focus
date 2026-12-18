@@ -59,14 +59,10 @@ Shape:
     "hideFeed": true,
     "hideSidebar": true,
     "hideComments": true,
-    "hideEndscreen": true,
     "hideShorts": true,
-    "hideMerch": true,
     "hideSubBar": false,
-    "hideTrending": false,
     "hideNotificationBell": false,
-    "hideLiveChat": false,
-    "disableAutoplay": false
+    "hideLiveChat": false
   }
 }
 ```

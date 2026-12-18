@@ -6,7 +6,7 @@ import { StorageAdapter } from "../../lib/storage-adapter";
  *
  * Features:
  *   - Master on/off toggle for the entire YouTube Focus Mode
- *   - 11 individually toggleable distraction-removal features
+ *   - 7 individually toggleable distraction-removal features
  *   - Features grouped by context (Homepage / Video Page / Global)
  *   - Real-time sync with chrome.storage.onChanged
  */
@@ -120,14 +120,6 @@ export default function YouTubeFocus() {
             pending={pendingKey}
             onToggle={handleToggle}
           />
-          <FeatureRow
-            label="Hide Trending"
-            description="Remove the Trending/Explore nav entry"
-            optionKey="hideTrending"
-            options={options}
-            pending={pendingKey}
-            onToggle={handleToggle}
-          />
         </FeatureGroup>
 
         {/* Video page group */}
@@ -149,33 +141,9 @@ export default function YouTubeFocus() {
             onToggle={handleToggle}
           />
           <FeatureRow
-            label="Hide Endscreen"
-            description="Remove recommended cards at end of video"
-            optionKey="hideEndscreen"
-            options={options}
-            pending={pendingKey}
-            onToggle={handleToggle}
-          />
-          <FeatureRow
-            label="Hide Merch Shelf"
-            description="Remove creator merchandise shelf"
-            optionKey="hideMerch"
-            options={options}
-            pending={pendingKey}
-            onToggle={handleToggle}
-          />
-          <FeatureRow
             label="Hide Live Chat"
             description="Remove chat on live streams"
             optionKey="hideLiveChat"
-            options={options}
-            pending={pendingKey}
-            onToggle={handleToggle}
-          />
-          <FeatureRow
-            label="Disable Autoplay"
-            description="Turn off autoplay on video pages"
-            optionKey="disableAutoplay"
             options={options}
             pending={pendingKey}
             onToggle={handleToggle}
